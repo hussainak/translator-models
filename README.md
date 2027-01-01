@@ -1,6 +1,6 @@
-# tarjuman-models
+# translator-models
 
-Unmodified copies of the on-device models used by the Tarjuman app.
+Unmodified copies of the on-device models used by the Translator app.
 
 | Files | Source | Licence |
 |---|---|---|
