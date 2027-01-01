@@ -8,10 +8,11 @@ Unmodified copies of the on-device models used by the Tarjuman app.
 | `*.ttpack.gz` | [dkaraush/tinytranslate](https://github.com/dkaraush/tinytranslate) at `7a5531c` | Apache-2.0 |
 | `silero_vad.onnx.gz` | [snakers4/silero-vad](https://github.com/snakers4/silero-vad), via tinyasr | MIT, © Silero Team |
 
-`SHA256SUMS` covers the compressed files.
+Files over 19 MiB are split so that jsDelivr can serve them (its limit is 20 MB):
+`x.gz.0`, `x.gz.1`, ... Concatenate the parts in order to restore `x.gz`. Git's own
+blob ids verify each part.
 
-The files are published as [release](../../releases) assets, not in git. To publish
-a new set, change the pinned revisions in `mirror.sh`, then run the **Mirror models**
-workflow with a new tag.
+To update: change the pinned revisions in `mirror.sh`, run the **Mirror models**
+workflow, then regenerate the app's catalog from the new commit.
 
 `LICENSE` is the Apache-2.0 text. The Silero VAD licence is in `LICENSE-silero-vad`.
