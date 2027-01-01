@@ -1,0 +1,26 @@
+name: Mirror models
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to publish (releases are never overwritten, apps depend on them)
+        required: true
+        default: models-1
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./mirror.sh "$RUNNER_TEMP/models"
+      # Uploaded as a draft, so a failed run never publishes an incomplete release.
+      - run: |
+          gh release create "$TAG" --draft --title "$TAG" --notes-file NOTICE.md
+          cd "$RUNNER_TEMP/models"
+          printf '%s\0' *.gz SHA256SUMS | xargs -0 -n 40 gh release upload "$TAG" --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
